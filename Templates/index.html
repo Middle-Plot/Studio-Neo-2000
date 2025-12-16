@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neo 2000 Production - Where Your Sound Comes Alive</title>
+    <link rel="stylesheet" href="/static/css/csspelanggan.css">
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <nav>
+            <div class="logo">NEO 2000</div>
+            <ul class="nav-menu">
+                <li><a href="{{ url_for('index') }}" class="active">Home</a></li>
+                <li><a href="{{ url_for('booking_studio') }}">Booking Studio</a></li>
+                <li><a href="{{ url_for('booking_alat') }}">Booking Alat</a></li>
+                <li><a href="/login">Login</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>NEO 2000</h1>
+            <p class="tagline">Where Your Sound Comes Alive</p>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section class="about">
+        <div class="container">
+            <h2>Tentang Neo 2000</h2>
+            <p class="intro">
+                "Neo 2000 Production adalah tempat di mana setiap nada menemukan nyawanya, dan musik Anda tumbuh menjadi pengalaman yang lebih hidup, lebih kuat, dan lebih bermakna."
+            </p>
+            <p class="description">
+                Neo 2000 Production lahir sebagai penerus semangat Studio Musik 2000 yang dulu menjadi ruang kreatif para musisi pada tahun 2000–2006. Kini hadir dengan wajah baru yang lebih modern, Neo 2000 Production menawarkan layanan persewaan studio musik yang nyaman, terjangkau, dan didukung fasilitas lengkap untuk menunjang sesi latihan Anda.
+            </p>
+        </div>
+    </section>
+
+    <!-- SERVICES SECTION -->
+    <section class="services">
+        <div class="container">
+            <h2>Layanan Kami</h2>
+            <div class="service-cards">
+                
+                <div class="card">
+                    <img src="/static/image/studio1.jpeg" alt="Studio Recording">
+                    <div class="card-content">
+                        <h3>Studio Recording</h3>
+                        <p>Ruang kedap suara dengan peralatan profesional</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <img src="/static/image/gitar1.jpeg" alt="Rental Gitar">
+                    <div class="card-content">
+                        <h3>Rental Alat Musik</h3>
+                        <p>Berbagai alat musik berkualitas untuk disewa</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <img src="/static/image/drum1.jpeg" alt="Drum Set">
+                    <div class="card-content">
+                        <h3>Sewa Paketan</h3>
+                        <p>Alat lebih lengkap dan murah untuk band Anda</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- LOCATION SECTION -->
+    <section class="location">
+        <div class="container">
+            <h2>Lokasi Kami</h2>
+            <div class="map-container">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3953.097941751598!2d110.39488757404953!3d-7.77943927718274!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e7a59c3e419197d%3A0x406836548f224970!2sStudio%20Musik%20Neo%202000!5e0!3m2!1sen!2sid!4v1764483123532!5m2!1sen!2sid"
+                    width="100%" 
+                    height="400" 
+                    style="border:0;" 
+                    allowfullscreen="no-referrer-when-downgrade" 
+                    loading="lazy">
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-content">
+            <nav class="footer-menu">
+                <a href="{{ url_for('index') }}">Home</a>
+                <a href="{{ url_for('booking_studio') }}">Booking Studio</a>
+                <a href="{{ url_for('booking_alat') }}">Booking Alat</a>
+            </nav>
+            <div class="footer-info">
+                <p>📍 Jl. Tutul No.20b, Papringan, Caturtunggal, Kec. Depok, Kabupaten Sleman, Daerah Istimewa Yogyakarta 55281</p>
+                <p>📞 0823-2801-7117</p>
+                <p>✉️ info@neo2000.com</p>
+            </div>
+            <p class="copyright">&copy; 2024 Neo 2000 Production. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="/static/js/jspelanggan.js"></script>
+</body>
+</html>

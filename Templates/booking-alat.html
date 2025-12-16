@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Alat - Neo 2000 Production</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/csspelanggan.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/cssalat.css') }}">
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <nav>
+            <div class="logo">NEO 2000</div>
+            <ul class="nav-menu">
+                <li><a href="/">Home</a></li>
+                <li><a href="/booking-studio">Booking Studio</a></li>
+                <li><a href="/booking-alat" class="active">Booking Alat</a></li>
+                <li><a href="/login">Login</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- BANNER IMAGES -->
+    <section class="alat-banner">
+        <div class="container">
+            <h2>Sewa Alat Musik untuk Kebutuhan Anda</h2>
+            <div class="banner-images-grid">
+                <div class="banner-item">
+                    <img src="/static/image/gitar1.jpeg" alt="Gitar">
+                    <p>Gitar</p>
+                </div>
+                <div class="banner-item">
+                    <img src="/static/image/bass1.jpeg" alt="Bass">
+                    <p>Bass</p>
+                </div>
+                <div class="banner-item">
+                    <img src="/static/image/drum1.jpeg" alt="Drum">
+                    <p>Drum</p>
+                </div>
+                <div class="banner-item">
+                    <img src="/static/image/keyboard1.jpeg" alt="Keyboard">
+                    <p>Keyboard</p>
+                </div>
+                <div class="banner-item">
+                    <img src="/static/image/amply1.jpeg" alt="Amplifier">
+                    <p>Amplifier</p>
+                </div>
+                <div class="banner-item">
+                    <img src="/static/image/efex1.jpeg" alt="Effect">
+                    <p>Effect</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TAB SWITCH -->
+    <section class="booking-alat-section">
+        <div class="container">
+            <div class="tab-switch">
+                <button class="tab-btn active" data-tab="paket">📦 Paket Alat Musik</button>
+                <button class="tab-btn" data-tab="satuan">🎸 Alat Satuan</button>
+            </div>
+
+            <!-- TAB PAKET -->
+            <div id="tab-paket" class="tab-content active">
+                <h2>Pilih Paket Alat Musik</h2>
+                <p class="section-description">Paket lengkap untuk kebutuhan band atau latihan bersama</p>
+
+                <div class="booking-layout-alat">
+                    <!-- KIRI: Paket Cards -->
+                    <div class="paket-section">
+                        <div class="paket-cards-grid">
+                            {% for paket in paket_list %}
+                            <div class="paket-card-large" data-paket-id="{{ paket.id_set_alat }}">
+                                <div class="paket-header">
+                                    <h3>{{ paket.nama_set }}</h3>
+                                    <div class="paket-badge">Paket Lengkap</div>
+                                </div>
+                                
+                                <div class="paket-body">
+                                    <div class="paket-description">
+                                        <h4>Isi Paket:</h4>
+                                        <ul class="paket-items">
+                                            {% if paket.nama_set == 'Paket 1' %}
+                                                <li>✓ 1 Drum Set</li>
+                                                <li>✓ 1 Gitar Elektrik</li>
+                                                <li>✓ 1 Bass</li>
+                                                <li>✓ 1 Amplifier Gitar</li>
+                                                <li>✓ 1 Amplifier Bass</li>
+                                            {% elif paket.nama_set == 'Paket 2' %}
+                                                <li>✓ 1 Drum Set</li>
+                                                <li>✓ 2 Gitar Elektrik</li>
+                                                <li>✓ 1 Bass</li>
+                                                <li>✓ 1 Keyboard</li>
+                                                <li>✓ 2 Amplifier Gitar</li>
+                                                <li>✓ 1 Amplifier Bass</li>
+                                            {% elif paket.nama_set == 'Paket 3' %}
+                                                <li>✓ 1 Drum Set Premium</li>
+                                                <li>✓ 2 Gitar Elektrik</li>
+                                                <li>✓ 1 Bass</li>
+                                                <li>✓ 1 Keyboard</li>
+                                                <li>✓ 2 Amplifier Gitar</li>
+                                                <li>✓ 1 Amplifier Bass</li>
+                                                <li>✓ Effect Pedal Set</li>
+                                            {% endif %}
+                                        </ul>
+                                    </div>
+
+                                    <div class="paket-pricing">
+                                        <div class="price-option">
+                                            <span class="duration">12 Jam</span>
+                                            <span class="price">Rp {{ "{:,}".format(paket.harga_12_jam).replace(',', '.') }}</span>
+                                        </div>
+                                        <div class="price-option">
+                                            <span class="duration">24 Jam</span>
+                                            <span class="price">Rp {{ "{:,}".format(paket.harga_24_jam).replace(',', '.') }}</span>
+                                        </div>
+                                    </div>
+
+                                    <button class="btn-pilih-paket" data-paket-id="{{ paket.id_set_alat }}">
+                                        Pilih Paket Ini
+                                    </button>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    <!-- KANAN: Form Booking Paket -->
+                    <div class="booking-form" id="form-paket">
+                        <h3>Data Pemesan <span id="selected-paket-name"></span></h3>
+                        
+                        <form id="paket-booking-form">
+                            <input type="hidden" id="selected-paket-id" name="id_set_alat">
+                            <input type="hidden" id="selected-durasi" name="durasi">
+                            <input type="hidden" id="selected-jam-selesai" name="jam_selesai">
+                            
+                            <div class="form-group">
+                                <label for="paket-name">Nama Penyewa *</label>
+                                <input type="text" id="paket-name" name="nama_penyewa" placeholder="Masukkan nama lengkap" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="paket-phone">No. WhatsApp *</label>
+                                <input type="tel" id="paket-phone" name="nomor_wa" placeholder="08xxxxxxxxxx" pattern="[0-9]{10,15}" required>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="paket-date">Tanggal Sewa *</label>
+                                    <input type="date" id="paket-date" name="tanggal_sewa" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="paket-durasi-select">Pilih Durasi *</label>
+                                    <select id="paket-durasi-select" name="durasi_select" required>
+                                        <option value="">-- Pilih Durasi --</option>
+                                        <option value="12" data-harga="">12 Jam</option>
+                                        <option value="24" data-harga="">24 Jam</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="paket-time">Jam Mulai *</label>
+                                <select id="paket-time" name="jam_mulai" required>
+                                    <option value="">-- Pilih Jam --</option>
+                                </select>
+                                <small>Pilih tanggal dan durasi terlebih dahulu</small>
+                            </div>
+
+                            <!-- Price Summary -->
+                            <div class="price-summary">
+                                <div class="summary-row">
+                                    <span>Paket:</span>
+                                    <span id="summary-paket">-</span>
+                                </div>
+                                <div class="summary-row">
+                                    <span>Durasi:</span>
+                                    <span id="summary-durasi">-</span>
+                                </div>
+                                <div class="summary-row">
+                                    <span>Tanggal:</span>
+                                    <span id="summary-tanggal">-</span>
+                                </div>
+                                <div class="summary-row">
+                                    <span>Waktu:</span>
+                                    <span id="summary-waktu">-</span>
+                                </div>
+                                <div class="summary-row total">
+                                    <span>Total Harga:</span>
+                                    <span id="total-price-paket">Rp 0</span>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn-submit" disabled id="btn-submit-paket" style="opacity: 0.5;">Konfirmasi Pemesanan</button>
+                            <p class="form-note">* Pilih paket terlebih dahulu</p>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB SATUAN -->
+            <div id="tab-satuan" class="tab-content">
+                <h2>Pilih Alat Musik Satuan</h2>
+                <p class="section-description">Pilih alat musik sesuai kebutuhan Anda</p>
+
+                <div class="booking-layout-alat">
+                    <!-- KIRI: Pilihan Alat Satuan -->
+                    <div class="alat-section">
+                        {% for kategori, alat_list in alat_grouped.items() %}
+                        <div class="alat-category">
+                            <h4>{{ kategori }}</h4>
+                            <div class="alat-selector">
+                                <div class="form-group">
+                                    <label>Pilih {{ kategori }} & Durasi</label>
+                                    <select class="alat-dropdown" data-category="{{ kategori.lower() }}">
+                                        <option value="">-- Pilih {{ kategori }} --</option>
+                                        
+                                        {% for alat in alat_list %}
+                                            <option value="{{ alat.id_alat }}_12" 
+                                                    data-id="{{ alat.id_alat }}"
+                                                    data-nama="{{ alat.nama_alat }}"
+                                                    data-kategori="{{ alat.kategori }}"
+                                                    data-durasi="12 JAM"
+                                                    data-harga="{{ alat.harga_sewa_12jam }}"
+                                                    data-type="satuan">
+                                                {{ alat.nama_alat }} - 12 JAM - Rp {{ "{:,}".format(alat.harga_sewa_12jam).replace(',', '.') }}
+                                            </option>
+                                            
+                                            <option value="{{ alat.id_alat }}_24" 
+                                                    data-id="{{ alat.id_alat }}"
+                                                    data-nama="{{ alat.nama_alat }}"
+                                                    data-kategori="{{ alat.kategori }}"
+                                                    data-durasi="24 JAM"
+                                                    data-harga="{{ alat.harga_sewa_24jam }}"
+                                                    data-type="satuan">
+                                                {{ alat.nama_alat }} - 24 JAM - Rp {{ "{:,}".format(alat.harga_sewa_24jam).replace(',', '.') }}
+                                            </option>
+                                        {% endfor %}
+                                        
+                                    </select>
+                                </div>
+                                <button class="btn-add-item" data-category="{{ kategori.lower() }}">+ Tambah</button>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+
+                    <!-- KANAN: Keranjang (Atas) + Form (Bawah) -->
+                    <div class="form-section">
+                        <!-- Keranjang Pemesanan - Tampil di Atas -->
+                        <div class="cart-section">
+                            <h3>Keranjang Pemesanan</h3>
+                            <div id="cart-list" class="cart-list">
+                                <p class="empty-message">Belum ada item dipilih</p>
+                            </div>
+                            <div class="cart-total">
+                                <div class="total-row">
+                                    <span>Total Harga:</span>
+                                    <span id="total-harga" class="total-price">Rp 0</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Form Booking Satuan - Tampil di Bawah -->
+                        <div class="booking-form">
+                            <h3>Data Pemesan</h3>
+                            <form id="satuan-booking-form" action="/booking-alat-satuan" method="POST">
+                                <input type="hidden" id="cart-data" name="cart_data" value="">
+                                
+                                <div class="form-group">
+                                    <label for="nama-pemesan">Nama Lengkap *</label>
+                                    <input type="text" id="nama-pemesan" name="nama_penyewa" placeholder="Masukkan nama lengkap" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="no-hp">No. HP / WhatsApp *</label>
+                                    <input type="tel" id="no-hp" name="nomor_wa" placeholder="08xxxxxxxxxx" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="alamat">Alamat Lengkap *</label>
+                                    <textarea id="alamat" name="alamat" rows="3" placeholder="Alamat lengkap untuk pengiriman alat" required></textarea>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="tanggal-sewa">Tanggal Sewa *</label>
+                                        <input type="date" id="tanggal-sewa" name="tanggal_sewa" required>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="jam-mulai">Jam Mulai *</label>
+                                        <select id="jam-mulai" name="jam_mulai" required>
+                                            <option value="">-- Pilih Jam --</option>
+                                            <option value="00:00">00:00</option>
+                                            <option value="01:00">01:00</option>
+                                            <option value="02:00">02:00</option>
+                                            <option value="03:00">03:00</option>
+                                            <option value="04:00">04:00</option>
+                                            <option value="05:00">05:00</option>
+                                            <option value="06:00">06:00</option>
+                                            <option value="07:00">07:00</option>
+                                            <option value="08:00">08:00</option>
+                                            <option value="09:00">09:00</option>
+                                            <option value="10:00">10:00</option>
+                                            <option value="11:00">11:00</option>
+                                            <option value="12:00">12:00</option>
+                                            <option value="13:00">13:00</option>
+                                            <option value="14:00">14:00</option>
+                                            <option value="15:00">15:00</option>
+                                            <option value="16:00">16:00</option>
+                                            <option value="17:00">17:00</option>
+                                            <option value="18:00">18:00</option>
+                                            <option value="19:00">19:00</option>
+                                            <option value="20:00">20:00</option>
+                                            <option value="21:00">21:00</option>
+                                            <option value="22:00">22:00</option>
+                                            <option value="23:00">23:00</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <button type="submit" class="btn-submit" id="btn-konfirmasi-satuan">Konfirmasi Pemesanan</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-content">
+            <nav class="footer-menu">
+                <a href="/">Home</a>
+                <a href="/booking-studio">Booking Studio</a>
+                <a href="/booking-alat">Booking Alat</a>
+            </nav>
+            <div class="footer-info">
+                <p>📍 Jl. Tutul No.20b, Papringan, Caturtunggal, Kec. Depok, Kabupaten Sleman, Daerah Istimewa Yogyakarta 55281</p>
+                <p>📞 0823-2801-7117</p>
+                <p>✉️ info@neo2000.com</p>
+            </div>
+            <p class="copyright">&copy; 2024 Neo 2000 Production. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- QR CODE PAYMENT MODAL - PAKET -->
+    <div id="qr-modal-paket" class="modal">
+        <div class="modal-content qr-payment-modal">
+            <h2>Pembayaran Paket Alat</h2>
+            
+            <div class="booking-summary">
+                <h3>Detail Booking:</h3>
+                <div class="summary-item">
+                    <span>Nama:</span>
+                    <span id="qr-nama-paket">-</span>
+                </div>
+                <div class="summary-item">
+                    <span>Paket:</span>
+                    <span id="qr-paket">-</span>
+                </div>
+                <div class="summary-item">
+                    <span>Tanggal:</span>
+                    <span id="qr-tanggal-paket">-</span>
+                </div>
+                <div class="summary-item">
+                    <span>Waktu:</span>
+                    <span id="qr-waktu-paket">-</span>
+                </div>
+                <div class="summary-item total-item">
+                    <span>Total Bayar:</span>
+                    <span id="qr-total-paket">Rp 0</span>
+                </div>
+            </div>
+
+            <div class="qr-code-container">
+                <p class="qr-instruction">Scan QR Code untuk pembayaran:</p>
+                <img src="/static/image/qrcode.jpeg" alt="QR Code Pembayaran" class="qr-image">
+                <p class="qr-note">Silakan scan QR Code di atas untuk melakukan pembayaran</p>
+            </div>
+
+            <button type="button" class="btn-submit btn-payment-done" id="btn-payment-done-paket">Selesai Bayar</button>
+        </div>
+    </div>
+
+    <!-- QR CODE PAYMENT MODAL - SATUAN -->
+    <div id="qr-modal-satuan" class="modal">
+        <div class="modal-content qr-payment-modal">
+            <h2>Pembayaran Sewa Alat</h2>
+            
+            <div class="booking-summary">
+                <h3>Detail Booking:</h3>
+                <div class="summary-item">
+                    <span>Nama:</span>
+                    <span id="qr-nama-satuan">-</span>
+                </div>
+                <div class="summary-item">
+                    <span>Tanggal:</span>
+                    <span id="qr-tanggal-satuan">-</span>
+                </div>
+                <div class="summary-item">
+                    <span>Waktu:</span>
+                    <span id="qr-waktu-satuan">-</span>
+                </div>
+                <div class="summary-item total-item">
+                    <span>Total Bayar:</span>
+                    <span id="qr-total-satuan">Rp 0</span>
+                </div>
+            </div>
+
+            <div class="qr-code-container">
+                <p class="qr-instruction">Scan QR Code untuk pembayaran:</p>
+                <img src="/static/image/qrcode.jpeg" alt="QR Code Pembayaran" class="qr-image">
+                <p class="qr-note">Silakan scan QR Code di atas untuk melakukan pembayaran</p>
+            </div>
+
+            <button type="button" class="btn-submit btn-payment-done" id="btn-payment-done-satuan">Selesai Bayar</button>
+        </div>
+    </div>
+
+    <!-- Kirim data paket ke JavaScript -->
+    <script id="paket-data" type="application/json">
+        {{ paket_list|tojson }}
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="{{ url_for('static', filename='js/jspelanggan.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/jsbooking.js') }}"></script>
+</body>
+</html>

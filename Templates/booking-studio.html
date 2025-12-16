@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Studio - Neo 2000 Production</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/csspelanggan.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/cssstudio.css') }}">
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <nav>
+            <div class="logo">NEO 2000</div>
+            <ul class="nav-menu">
+                <li><a href="/">Home</a></li>
+                <li><a href="/booking-studio" class="active">Booking Studio</a></li>
+                <li><a href="/booking-alat">Booking Alat</a></li>
+                <li><a href="/login">Login</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- BOOKING STUDIO SECTION -->
+    <section class="booking-studio">
+        <div class="container">
+            <h2>Booking Studio</h2>
+            <p class="section-description">Pilih jadwal yang sesuai dengan kebutuhan Anda</p>
+            
+            <!-- Studio Info Card -->
+            <div class="studio-info-single">
+                <div class="studio-showcase">
+                    <img src="/static/image/studio1.jpeg" alt="Studio Neo 2000">
+                    <div class="studio-details">
+                        <h3>Studio Neo 2000</h3>
+                        <div class="studio-specs">
+                            <div class="spec-item">
+                                <span class="spec-icon">👥</span>
+                                <div>
+                                    <strong>Kapasitas</strong>
+                                    <p>5-8 orang</p>
+                                </div>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-icon">💰</span>
+                                <div>
+                                    <strong>Harga</strong>
+                                    <p class="price-highlight">Rp 35.000/jam</p>
+                                </div>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-icon">🕐</span>
+                                <div>
+                                    <strong>Jam Operasional</strong>
+                                    <p>10:00 - 00:00 (24:00)</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="studio-features">
+                            <h4>Fasilitas:</h4>
+                            <ul class="features-list">
+                                <li>✓ Full Equipment</li>
+                                <li>✓ AC & Soundproof</li>
+                                <li>✓ Sound System</li>
+                                <li>✓ Ruang Nyaman</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Form Booking Studio -->
+            <div class="booking-form-wrapper">
+                <div class="booking-form">
+                    <h3>Form Booking Studio</h3>
+                    <form id="studio-booking-form">
+                        
+                        <div class="form-group">
+                            <label for="studio-name">Nama Penyewa *</label>
+                            <input type="text" id="studio-name" name="nama_penyewa" placeholder="Masukkan nama lengkap" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="studio-phone">No. WhatsApp *</label>
+                            <input type="tel" id="studio-phone" name="no_wa" placeholder="08xxxxxxxxxx" pattern="[0-9]{10,15}" required>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="studio-date">Tanggal *</label>
+                                <input type="date" id="studio-date" name="tanggal" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="studio-time">Jam Mulai *</label>
+                                <select id="studio-time" name="jam_mulai" required>
+                                    <option value="">-- Pilih Jam --</option>
+                                    <option value="10:00">10:00</option>
+                                    <option value="11:00">11:00</option>
+                                    <option value="12:00">12:00</option>
+                                    <option value="13:00">13:00</option>
+                                    <option value="14:00">14:00</option>
+                                    <option value="15:00">15:00</option>
+                                    <option value="16:00">16:00</option>
+                                    <option value="17:00">17:00</option>
+                                    <option value="18:00">18:00</option>
+                                    <option value="19:00">19:00</option>
+                                    <option value="20:00">20:00</option>
+                                    <option value="21:00">21:00</option>
+                                    <option value="22:00">22:00</option>
+                                    <option value="23:00">23:00</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="studio-duration">Durasi (jam) *</label>
+                            <select id="studio-duration" name="durasi" required>
+                                <option value="">-- Pilih Durasi --</option>
+                                <option value="1">1 Jam</option>
+                                <option value="2">2 Jam</option>
+                                <option value="3">3 Jam</option>
+                                <option value="4">4 Jam</option>
+                                <option value="5">5 Jam</option>
+                                <option value="6">6 Jam</option>
+                                <option value="7">7 Jam</option>
+                                <option value="8">8 Jam</option>
+                                <option value="9">9 Jam</option>
+                                <option value="10">10 Jam</option>
+                            </select>
+                            <small>Maksimal 10 jam per booking</small>
+                        </div>
+
+                        <!-- Price Summary -->
+                        <div class="price-summary">
+                            <div class="summary-row">
+                                <span>Harga per jam:</span>
+                                <span>Rp 35.000</span>
+                            </div>
+                            <div class="summary-row">
+                                <span>Durasi:</span>
+                                <span id="selected-duration">0 jam</span>
+                            </div>
+                            <div class="summary-row">
+                                <span>Jam Mulai:</span>
+                                <span id="selected-time">-</span>
+                            </div>
+                            <div class="summary-row">
+                                <span>Jam Selesai:</span>
+                                <span id="selected-end-time">-</span>
+                            </div>
+                            <div class="summary-row total">
+                                <span>Total Harga:</span>
+                                <span id="total-price">Rp 0</span>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn-submit" id="btn-submit-studio">Konfirmasi Booking</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-content">
+            <nav class="footer-menu">
+                <a href="/">Home</a>
+                <a href="/booking-studio">Booking Studio</a>
+                <a href="/booking-alat">Booking Alat</a>
+            </nav>
+            <div class="footer-info">
+                <p>📍 Jl. Tutul No.20b, Papringan, Caturtunggal, Kec. Depok, Kabupaten Sleman, Daerah Istimewa Yogyakarta 55281</p>
+                <p>📞 0823-2801-7117</p>
+                <p>✉️ info@neo2000.com</p>
+            </div>
+            <p class="copyright">&copy; 2024 Neo 2000 Production. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- QR CODE PAYMENT MODAL -->
+    <div id="qr-modal" class="modal">
+        <div class="modal-content qr-payment-modal">
+            <h2>Pembayaran Booking Studio</h2>
+            
+            <div class="booking-summary">
+                <h3>Detail Booking:</h3>
+                <div class="summary-item">
+                    <span>Nama:</span>
+                    <span id="qr-nama">-</span>
+                </div>
+                <div class="summary-item">
+                    <span>Tanggal:</span>
+                    <span id="qr-tanggal">-</span>
+                </div>
+                <div class="summary-item">
+                    <span>Waktu:</span>
+                    <span id="qr-waktu">-</span>
+                </div>
+                <div class="summary-item total-item">
+                    <span>Total Bayar:</span>
+                    <span id="qr-total">Rp 0</span>
+                </div>
+            </div>
+
+            <div class="qr-code-container">
+                <p class="qr-instruction">Scan QR Code untuk pembayaran:</p>
+                <img src="/static/image/qrcode.jpeg" alt="QR Code Pembayaran" class="qr-image">
+                <p class="qr-note">Silakan scan QR Code di atas untuk melakukan pembayaran</p>
+            </div>
+
+            <button type="button" class="btn-submit btn-payment-done" id="btn-payment-done">Selesai Bayar</button>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="{{ url_for('static', filename='js/jspelanggan.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/jsbooking.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,291 @@
+/* ===========================
+   CSS KHUSUS BOOKING STUDIO
+   =========================== */
+
+/* Studio Info Card (Single) */
+.studio-info-single {
+    max-width: 1000px;
+    margin: 0 auto var(--spacing-xxl) auto;
+    background-color: var(--bg-white);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+}
+
+.studio-showcase {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 0;
+}
+
+.studio-showcase img {
+    width: 100%;
+    height: 100%;
+    min-height: 400px;
+    object-fit: cover;
+}
+
+.studio-details {
+    padding: var(--spacing-xl);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.studio-details h3 {
+    font-size: 2.2rem;
+    color: var(--primary-color);
+    margin-bottom: var(--spacing-lg);
+    font-weight: 700;
+    border-bottom: 3px solid var(--gold-accent);
+    padding-bottom: var(--spacing-sm);
+}
+
+.studio-specs {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-xl);
+}
+
+.spec-item {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    padding: var(--spacing-md);
+    background-color: var(--bg-light);
+    border-radius: 8px;
+    transition: var(--transition);
+}
+
+.spec-item:hover {
+    background-color: #e8eaed;
+    transform: translateX(5px);
+}
+
+.spec-icon {
+    font-size: 2rem;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--bg-white);
+    border-radius: 50%;
+    box-shadow: var(--shadow-sm);
+}
+
+.spec-item strong {
+    display: block;
+    color: var(--primary-color);
+    font-size: 0.95rem;
+    margin-bottom: 0.2rem;
+    font-weight: 600;
+}
+
+.spec-item p {
+    color: var(--text-light);
+    margin: 0;
+    font-size: 0.95rem;
+}
+
+.price-highlight {
+    color: var(--gold-accent) !important;
+    font-weight: 700 !important;
+    font-size: 1.3rem !important;
+}
+
+.studio-features {
+    background-color: var(--bg-light);
+    padding: var(--spacing-md);
+    border-radius: 8px;
+    border-left: 4px solid var(--accent-color);
+}
+
+.studio-features h4 {
+    color: var(--primary-color);
+    font-size: 1.1rem;
+    margin-bottom: var(--spacing-sm);
+    font-weight: 600;
+}
+
+.features-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--spacing-xs);
+}
+
+.features-list li {
+    color: var(--text-dark);
+    font-size: 0.95rem;
+    padding: 0.3rem 0;
+}
+
+/* QR Code Payment Modal */
+.qr-payment-modal {
+    max-width: 550px;
+    max-height: 90vh; 
+    overflow-y: auto;  /* Scroll*/
+    padding: var(--spacing-xl);
+}
+
+.qr-payment-modal h2 {
+    text-align: center;
+    color: var(--primary-color);
+    margin-bottom: var(--spacing-xl);
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+
+.booking-summary {
+    background-color: var(--bg-light);
+    padding: var(--spacing-lg);
+    border-radius: 8px;
+    margin-bottom: var(--spacing-xl);
+    border-left: 4px solid var(--accent-color);
+}
+
+.booking-summary h3 {
+    color: var(--primary-color);
+    font-size: 1.2rem;
+    margin-bottom: var(--spacing-md);
+    font-weight: 600;
+}
+
+.summary-item {
+    display: flex;
+    justify-content: space-between;
+    padding: var(--spacing-xs) 0;
+    color: var(--text-dark);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.summary-item:last-child {
+    border-bottom: none;
+}
+
+.summary-item span:first-child {
+    color: var(--text-light);
+    font-weight: 500;
+}
+
+.summary-item span:last-child {
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+.total-item {
+    border-top: 2px solid var(--border-color);
+    padding-top: var(--spacing-md) !important;
+    margin-top: var(--spacing-sm);
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.total-item span:last-child {
+    color: var(--gold-accent);
+    font-size: 1.3rem;
+}
+
+.qr-code-container {
+    text-align: center;
+    padding: var(--spacing-lg);
+    background-color: var(--bg-white);
+    border-radius: 8px;
+    border: 2px dashed var(--border-color);
+    margin-bottom: var(--spacing-lg);
+}
+
+.qr-instruction {
+    color: var(--primary-color);
+    font-weight: 600;
+    font-size: 1.1rem;
+    margin-bottom: var(--spacing-md);
+}
+
+.qr-image {
+    max-width: 200px;
+    width: 100%;
+    height: auto;
+    margin: 0 auto var(--spacing-md) auto;
+    border-radius: 8px;
+    box-shadow: var(--shadow-md);
+}
+
+.qr-note {
+    color: var(--text-light);
+    font-size: 0.9rem;
+    font-style: italic;
+}
+
+.btn-payment-done {
+    width: 100%;
+    background-color: var(--success-color);
+    margin-top: var(--spacing-md);
+}
+
+.btn-payment-done:hover {
+    background-color: #059669;
+}
+
+/* Responsive - Studio */
+@media (max-width: 768px) {
+    .studio-showcase {
+        grid-template-columns: 1fr;
+    }
+
+    .studio-showcase img {
+        min-height: 250px;
+    }
+
+    .studio-details {
+        padding: var(--spacing-lg);
+    }
+
+    .studio-details h3 {
+        font-size: 1.8rem;
+    }
+
+    .features-list {
+        grid-template-columns: 1fr;
+    }
+
+    .price-highlight {
+        font-size: 1.1rem !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .studio-details h3 {
+        font-size: 1.5rem;
+    }
+
+    .spec-icon {
+        font-size: 1.5rem;
+        width: 40px;
+        height: 40px;
+    }
+
+    .spec-item {
+        padding: var(--spacing-sm);
+    }
+
+    .qr-payment-modal {
+        padding: var(--spacing-lg);
+    }
+
+    .qr-payment-modal h2 {
+        font-size: 1.5rem;
+    }
+
+    .qr-image {
+        max-width: 220px;
+    }
+
+    .summary-item {
+        font-size: 0.9rem;
+    }
+}

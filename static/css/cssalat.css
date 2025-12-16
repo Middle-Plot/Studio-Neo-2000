@@ -1,0 +1,705 @@
+/* ===========================
+   CSS KHUSUS BOOKING ALAT
+   =========================== */
+
+/* Layout Kiri-Kanan - SEJAJAR */
+.booking-layout-alat {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* 50-50 sejajar */
+    gap: var(--spacing-xl);
+    margin-top: var(--spacing-xl);
+    align-items: start; /* Mulai dari atas yang sama */
+}
+
+/* Section Kiri - dengan scrollbar */
+.paket-section,
+.alat-section {
+    max-height: 800px;
+    overflow-y: auto;
+    padding-right: var(--spacing-sm);
+}
+
+/* Section Kanan - dengan scrollbar */
+.form-section {
+    max-height: 800px;
+    overflow-y: auto;
+    padding-right: var(--spacing-sm);
+}
+
+/* Form Section untuk TAB SATUAN - Keranjang di Atas */
+#tab-satuan .form-section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+}
+
+/* Sembunyikan keranjang di kiri untuk tab satuan */
+#tab-satuan .alat-section .cart-section {
+    display: none;
+}
+
+.form-note {
+    text-align: center;
+    color: var(--text-light);
+    font-size: 0.9rem;
+    margin-top: var(--spacing-sm);
+    font-style: italic;
+}
+
+/* Paket Cards Grid */
+.paket-cards-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--spacing-lg);
+}
+
+.paket-card-large {
+    background-color: var(--bg-white);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+    transition: var(--transition);
+    border: 3px solid transparent;
+}
+
+.paket-card-large:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lg);
+}
+
+.paket-card-large.selected {
+    border-color: var(--gold-accent);
+    box-shadow: 0 0 0 3px rgba(233, 69, 96, 0.2);
+}
+
+.paket-header {
+    background: linear-gradient(135deg, var(--accent-color) 0%, var(--secondary-color) 100%);
+    color: var(--text-white);
+    padding: var(--spacing-lg);
+    text-align: center;
+    position: relative;
+}
+
+.paket-header h3 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: var(--spacing-xs);
+}
+
+.paket-badge {
+    display: inline-block;
+    background-color: var(--gold-accent);
+    color: var(--text-white);
+    padding: 0.3rem 1rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.paket-body {
+    padding: var(--spacing-xl);
+}
+
+.paket-description h4 {
+    color: var(--primary-color);
+    font-size: 1.1rem;
+    margin-bottom: var(--spacing-md);
+    font-weight: 600;
+}
+
+.paket-items {
+    list-style: none;
+    padding: 0;
+    margin-bottom: var(--spacing-xl);
+}
+
+.paket-items li {
+    padding: var(--spacing-xs) 0;
+    color: var(--text-dark);
+    font-size: 0.95rem;
+    border-bottom: 1px solid var(--bg-light);
+}
+
+.paket-items li:last-child {
+    border-bottom: none;
+}
+
+.paket-pricing {
+    background-color: var(--bg-light);
+    padding: var(--spacing-lg);
+    border-radius: 8px;
+    margin-bottom: var(--spacing-lg);
+}
+
+.price-option {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--spacing-sm) 0;
+}
+
+.price-option .duration {
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+.price-option .price {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--gold-accent);
+}
+
+.btn-pilih-paket {
+    width: 100%;
+    padding: var(--spacing-md);
+    background-color: var(--accent-color);
+    color: var(--text-white);
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    transition: var(--transition);
+    border: none;
+    cursor: pointer;
+}
+
+.btn-pilih-paket:hover {
+    background-color: var(--secondary-color);
+    transform: translateY(-2px);
+}
+
+.paket-card-large.selected .btn-pilih-paket {
+    background-color: var(--gold-accent);
+}
+
+/* Banner Images Section */
+.alat-banner {
+    background-color: var(--bg-white);
+    padding: var(--spacing-xl) var(--spacing-md);
+    text-align: center;
+}
+
+.alat-banner h2 {
+    font-size: 2.5rem;
+    color: var(--primary-color);
+    margin-bottom: var(--spacing-xl);
+    font-weight: 700;
+}
+
+.banner-images-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: var(--spacing-lg);
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.banner-item {
+    text-align: center;
+}
+
+.banner-item img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 12px;
+    box-shadow: var(--shadow-md);
+    transition: var(--transition);
+    margin-bottom: var(--spacing-sm);
+}
+
+.banner-item img:hover {
+    transform: scale(1.05);
+    box-shadow: var(--shadow-lg);
+}
+
+.banner-item p {
+    font-weight: 600;
+    color: var(--primary-color);
+    font-size: 1rem;
+}
+
+/* Tab Switch */
+.tab-switch {
+    display: flex;
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-xl);
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.tab-btn {
+    padding: var(--spacing-md) var(--spacing-xl);
+    background-color: var(--bg-white);
+    color: var(--text-dark);
+    border: 2px solid var(--border-color);
+    border-radius: 12px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.tab-btn:hover {
+    border-color: var(--accent-color);
+    background-color: var(--bg-light);
+}
+
+.tab-btn.active {
+    background-color: var(--accent-color);
+    color: var(--text-white);
+    border-color: var(--accent-color);
+}
+
+/* Tab Content */
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+.section-description {
+    color: var(--text-light);
+    margin-bottom: var(--spacing-lg);
+    font-size: 1rem;
+    text-align: center;
+}
+
+/* Booking Form */
+.booking-form {
+    background-color: var(--bg-white);
+    padding: var(--spacing-xl);
+    border-radius: 12px;
+    box-shadow: var(--shadow-md);
+}
+
+.booking-form h3 {
+    font-size: 1.6rem;
+    color: var(--primary-color);
+    margin-bottom: var(--spacing-lg);
+    font-weight: 700;
+    border-bottom: 3px solid var(--gold-accent);
+    padding-bottom: var(--spacing-sm);
+}
+
+/* Price Summary */
+.price-summary {
+    background-color: var(--bg-light);
+    padding: var(--spacing-lg);
+    border-radius: 8px;
+    margin-top: var(--spacing-lg);
+    margin-bottom: var(--spacing-lg);
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    padding: var(--spacing-xs) 0;
+    color: var(--text-dark);
+    font-size: 0.95rem;
+}
+
+.summary-row.total {
+    border-top: 2px solid var(--border-color);
+    padding-top: var(--spacing-sm);
+    margin-top: var(--spacing-sm);
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.summary-row.total span:last-child {
+    color: var(--gold-accent);
+    font-size: 1.3rem;
+}
+
+/* Alat Category */
+.alat-category {
+    margin-bottom: var(--spacing-lg);
+    padding: var(--spacing-md);
+    background-color: var(--bg-light);
+    border-radius: 8px;
+    border-left: 4px solid var(--accent-color);
+}
+
+.alat-category h4 {
+    font-size: 1.3rem;
+    color: var(--primary-color);
+    margin-bottom: var(--spacing-md);
+    font-weight: 600;
+}
+
+.alat-selector {
+    display: flex;
+    gap: var(--spacing-sm);
+    align-items: flex-end;
+}
+
+.alat-selector .form-group {
+    flex: 1;
+    margin-bottom: 0;
+}
+
+.alat-dropdown {
+    width: 100%;
+    padding: var(--spacing-sm);
+    border: 2px solid var(--border-color);
+    border-radius: 6px;
+    font-size: 0.95rem;
+    background-color: var(--bg-white);
+    transition: var(--transition);
+}
+
+.alat-dropdown:focus {
+    outline: none;
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 3px rgba(15, 52, 96, 0.1);
+}
+
+.btn-add-item {
+    padding: var(--spacing-sm) var(--spacing-lg);
+    background-color: var(--accent-color);
+    color: var(--text-white);
+    border-radius: 6px;
+    font-weight: 600;
+    transition: var(--transition);
+    white-space: nowrap;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-add-item:hover {
+    background-color: var(--secondary-color);
+    transform: translateY(-2px);
+}
+
+/* Cart Section */
+.cart-section {
+    background-color: var(--bg-white);
+    padding: var(--spacing-lg);
+    border-radius: 12px;
+    box-shadow: var(--shadow-md);
+}
+
+.cart-section h3 {
+    font-size: 1.4rem;
+    color: var(--primary-color);
+    margin-bottom: var(--spacing-md);
+    font-weight: 700;
+    border-bottom: 2px solid var(--gold-accent);
+    padding-bottom: var(--spacing-xs);
+}
+
+.cart-list {
+    max-height: 400px;
+    overflow-y: auto;
+    margin-bottom: var(--spacing-md);
+    padding: var(--spacing-sm);
+}
+
+/* Scrollbar styling untuk cart */
+.cart-list::-webkit-scrollbar,
+.paket-section::-webkit-scrollbar,
+.alat-section::-webkit-scrollbar,
+.form-section::-webkit-scrollbar {
+    width: 8px;
+}
+
+.cart-list::-webkit-scrollbar-track,
+.paket-section::-webkit-scrollbar-track,
+.alat-section::-webkit-scrollbar-track,
+.form-section::-webkit-scrollbar-track {
+    background: var(--bg-light);
+    border-radius: 10px;
+}
+
+.cart-list::-webkit-scrollbar-thumb,
+.paket-section::-webkit-scrollbar-thumb,
+.alat-section::-webkit-scrollbar-thumb,
+.form-section::-webkit-scrollbar-thumb {
+    background: var(--accent-color);
+    border-radius: 10px;
+}
+
+.cart-list::-webkit-scrollbar-thumb:hover,
+.paket-section::-webkit-scrollbar-thumb:hover,
+.alat-section::-webkit-scrollbar-thumb:hover,
+.form-section::-webkit-scrollbar-thumb:hover {
+    background: var(--secondary-color);
+}
+
+.empty-message {
+    text-align: center;
+    color: var(--text-light);
+    font-style: italic;
+    padding: var(--spacing-xl) 0;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: var(--spacing-md);
+    background-color: var(--bg-light);
+    border-radius: 8px;
+    margin-bottom: var(--spacing-sm);
+    border-left: 3px solid var(--accent-color);
+}
+
+.cart-item-info h4 {
+    color: var(--primary-color);
+    font-size: 1rem;
+    margin-bottom: 0.3rem;
+}
+
+.cart-item-info p {
+    color: var(--text-light);
+    font-size: 0.85rem;
+    margin: 0.2rem 0;
+}
+
+.cart-item-price {
+    color: var(--gold-accent);
+    font-weight: 700;
+    font-size: 1rem;
+}
+
+.btn-remove-item {
+    background-color: var(--gold-accent);
+    color: var(--text-white);
+    padding: 0.4rem 0.8rem;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    transition: var(--transition);
+    margin-left: var(--spacing-sm);
+    border: none;
+    cursor: pointer;
+}
+
+.btn-remove-item:hover {
+    background-color: #d63851;
+}
+
+.cart-total {
+    border-top: 2px solid var(--border-color);
+    padding-top: var(--spacing-md);
+    margin-top: var(--spacing-md);
+}
+
+.total-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 1.3rem;
+    font-weight: 700;
+}
+
+.total-row span:first-child {
+    color: var(--primary-color);
+}
+
+.total-price {
+    color: var(--gold-accent);
+    font-size: 1.5rem;
+}
+
+/* QR Code Payment Modal */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 9999;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(5px);
+}
+
+.modal.show {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.qr-payment-modal {
+    background-color: var(--bg-white);
+    padding: var(--spacing-xxl);
+    border-radius: 16px;
+    box-shadow: var(--shadow-lg);
+    max-width: 500px;
+    width: 90%;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.qr-payment-modal h2 {
+    text-align: center;
+    color: var(--primary-color);
+    margin-bottom: var(--spacing-xl);
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+
+.booking-summary {
+    background-color: var(--bg-light);
+    padding: var(--spacing-lg);
+    border-radius: 8px;
+    margin-bottom: var(--spacing-xl);
+    border-left: 4px solid var(--accent-color);
+}
+
+.booking-summary h3 {
+    color: var(--primary-color);
+    font-size: 1.2rem;
+    margin-bottom: var(--spacing-md);
+    font-weight: 600;
+}
+
+.summary-item {
+    display: flex;
+    justify-content: space-between;
+    padding: var(--spacing-xs) 0;
+    color: var(--text-dark);
+    font-size: 0.95rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.summary-item:last-child {
+    border-bottom: none;
+}
+
+.summary-item.total-item {
+    border-top: 2px solid var(--border-color);
+    padding-top: var(--spacing-sm);
+    margin-top: var(--spacing-sm);
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.summary-item.total-item span:last-child {
+    color: var(--gold-accent);
+    font-size: 1.3rem;
+}
+
+.qr-code-container {
+    text-align: center;
+    margin-bottom: var(--spacing-xl);
+}
+
+.qr-instruction {
+    font-size: 1.1rem;
+    color: var(--text-dark);
+    font-weight: 600;
+    margin-bottom: var(--spacing-md);
+}
+
+.qr-image {
+    width: 250px;
+    height: 250px;
+    margin: var(--spacing-lg) auto;
+    border: 3px solid var(--accent-color);
+    border-radius: 12px;
+    box-shadow: var(--shadow-md);
+}
+
+.qr-note {
+    color: var(--text-light);
+    font-size: 0.9rem;
+    margin-top: var(--spacing-md);
+}
+
+.btn-payment-done {
+    width: 100%;
+    padding: var(--spacing-md);
+    background-color: var(--gold-accent);
+    color: var(--text-white);
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    transition: var(--transition);
+    border: none;
+    cursor: pointer;
+}
+
+.btn-payment-done:hover {
+    background-color: #d63851;
+    transform: translateY(-2px);
+}
+
+/* Responsive - Booking Alat */
+@media (max-width: 992px) {
+    .booking-layout-alat {
+        grid-template-columns: 1fr;
+    }
+
+    /* Tampilkan kembali keranjang di mobile */
+    #tab-satuan .alat-section .cart-section {
+        display: block;
+        margin-top: var(--spacing-lg);
+    }
+
+    .paket-section,
+    .alat-section,
+    .form-section {
+        max-height: none;
+        overflow-y: visible;
+    }
+}
+
+@media (max-width: 768px) {
+    .banner-images-grid {
+        grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    }
+
+    .banner-item img {
+        height: 120px;
+    }
+
+    .alat-selector {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .btn-add-item {
+        width: 100%;
+    }
+
+    .cart-item {
+        flex-direction: column;
+        gap: var(--spacing-sm);
+    }
+
+    .booking-form,
+    .cart-section {
+        padding: var(--spacing-md);
+    }
+
+    .qr-payment-modal {
+        padding: var(--spacing-lg);
+    }
+
+    .qr-image {
+        width: 200px;
+        height: 200px;
+    }
+}
+
+@media (max-width: 480px) {
+    .tab-btn {
+        padding: var(--spacing-sm) var(--spacing-md);
+        font-size: 0.95rem;
+    }
+
+    .alat-banner h2 {
+        font-size: 2rem;
+    }
+
+    .cart-list {
+        max-height: 300px;
+    }
+
+    .paket-header h3 {
+        font-size: 1.5rem;
+    }
+}
